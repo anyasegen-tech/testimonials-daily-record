@@ -22,10 +22,10 @@ function sql(data){const result=spawnSync('python3',['-c',python],{input:JSON.st
 sql({schema:readFileSync(new URL('../drizzle/0000_records.sql',import.meta.url),'utf8')});
 const DB={prepare(statement){let args=[];return {bind(...values){args=values;return this;},async all(){return sql({sql:statement,args,mode:'all'});},async run(){return sql({sql:statement,args,mode:'run'});}};}};
 const day={date:'2026-12-23',civilian:[8,5,2],army:[4,3,1],locations:['Dehradun','Mussoorie']};
-const req=(body,options={})=>new Request('https://test.example/api/records',{method:'PUT',headers:{'content-type':'application/json',origin:'https://test.example','oai-authenticated-user-id':'visitor',...options},body:JSON.stringify(body)});
-test('shared records enforce auth, origin, validation and optimistic concurrency',async()=>{
+const req=(body,options={})=>new Request('https://test.example/api/records',{method:'PUT',headers:{'content-type':'application/json',origin:'https://test.example',...options},body:JSON.stringify(body)});
+test('anonymous shared editing enforces origin, validation and optimistic concurrency',async()=>{
  let response=await api(new Request('https://test.example/api/records'),{DB});assert.deepEqual((await response.json()).days,[]);
- response=await api(req({day,revision:0},{'oai-authenticated-user-id':''}),{DB});assert.equal(response.status,401);
+ response=await api(new Request('https://test.example/api/session'),{DB});assert.equal((await response.json()).canEdit,true);
  response=await api(req({day,revision:0},{origin:'https://evil.example'}),{DB});assert.equal(response.status,403);
  response=await api(req({day:{...day,civilian:[1,2,0]},revision:0}),{DB});assert.equal(response.status,400);
  response=await api(req({day:{...day,date:'2026-12-32'},revision:0}),{DB});assert.equal(response.status,400);

@@ -13,13 +13,12 @@ export function validDay(day) {
 export const decode = row => ({date:row.date,civilian:JSON.parse(row.civilian),army:JSON.parse(row.army),locations:JSON.parse(row.locations),revision:row.revision});
 export async function api(request,env) {
   const path=new URL(request.url).pathname;
-  if(path==='/api/session'&&request.method==='GET') return json({canEdit:!!request.headers.get('oai-authenticated-user-id')});
+  if(path==='/api/session'&&request.method==='GET') return json({canEdit:true});
   if(path==='/api/records'&&request.method==='GET') {
     const result=await env.DB.prepare('SELECT * FROM records ORDER BY date').all();
     return json({days:result.results.map(decode)});
   }
   if(path!=='/api/records'||request.method!=='PUT')return json({error:'Not found'},404);
-  if(!request.headers.get('oai-authenticated-user-id'))return json({error:'Sign in to edit this shared record.'},401);
   if(request.headers.get('origin')!==new URL(request.url).origin)return json({error:'Invalid request origin.'},403);
   if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Expected JSON.'},415);
   if(Number(request.headers.get('content-length')||0)>12000)return json({error:'Record too large.'},413);

@@ -13,7 +13,6 @@
     if(!initial&&(busy||pending.size||document.hidden||root.contains(document.activeElement)))return;
     try{
       const [session,data]=await Promise.all([call('/api/session'),call('/api/records')]);canEdit=session.canEdit;
-      q('[data-sign-in]').hidden=canEdit;q('[data-sign-out]').hidden=!canEdit;
       const existing=window.sharedTestimonials.snapshot().days,map=new Map(existing.map(day=>[day.date,{...day,civilian:[0,0,0],army:[0,0,0],locations:[]}]));
       for(const day of data.days)map.set(day.date,normalize(day));
       revisions=new Map(data.days.map(day=>[day.date,day.revision]));baseline=new Map([...map].map(([date,day])=>[date,normalize(day)]));

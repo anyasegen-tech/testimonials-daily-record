@@ -4,7 +4,7 @@ A shared daily testimonial tracker: Civilian and Army counts, automatic daily to
 
 ## Shared data
 
-The public site can be viewed by anyone. Sign in with ChatGPT to edit the single shared record. All signed-in visitors to this public app may edit it. Changes are saved to a small Cloudflare D1 database through the server; browser storage only retains unsaved edits during connection failures. No passwords or API keys are embedded in the browser.
+Anyone with the public link can view and edit the single shared record without signing in. Changes are saved to a small Cloudflare D1 database through the server; browser storage only retains unsaved edits during connection failures. No passwords or API keys are embedded in the browser.
 
 Conflicting edits to the same day are rejected rather than silently overwriting another person's work. Distinct dates save independently. A conflicting local entry is retained on that device for review. Other viewers refresh every eight seconds when they are not editing.
 
@@ -22,4 +22,4 @@ node --test tests/api.test.mjs
 
 The Sites hosting manifest provisions D1. Ordered schema migrations are under `drizzle/`; they are applied by the hosting service at publication, never during requests. The Worker serves the frontend and API together. GitHub hosts the source; the live app runs on Sites / Cloudflare because GitHub Pages cannot execute a shared-write backend.
 
-`app-fragment.html` contains the UI source. `page-head.html`, `page-tail.html` and `sync.js` adapt it for the public shared app. `worker/api.js` enforces authentication, validation, same-origin writes and revision checks. The source includes no production records.
+`app-fragment.html` contains the UI source. `page-head.html`, `page-tail.html` and `sync.js` adapt it for the public shared app. `worker/api.js` enforces validation, same-origin writes and revision checks. The source includes no production records.
