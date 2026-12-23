@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.sites-local/
+.wrangler/
+*.sqlite*
+*.tar.gz
+exported-preview.html
+.env*
+outputs/

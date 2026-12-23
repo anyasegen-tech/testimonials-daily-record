@@ -1,0 +1,12 @@
+import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+let fragment=await readFile('app-fragment.html','utf8');
+fragment=fragment.replace("restore(window.openai?.widgetState);","restore(null);\n      window.sharedTestimonials={apply:restore, snapshot:()=>({days:JSON.parse(JSON.stringify(days))})};\n      window.dispatchEvent(new Event('testimonials-ready'));");
+const head=await readFile('page-head.html','utf8'),tail=await readFile('page-tail.html','utf8');
+const bootstrap='<script>window.openai={setWidgetState:async snapshot=>{window.dispatchEvent(new CustomEvent("testimonials-change",{detail:snapshot}));}};<\/script>';
+const page=head+bootstrap+fragment+tail;
+const api=(await readFile('worker/api.js','utf8')).replaceAll('export ','');
+const worker=await readFile('worker/index.js','utf8'),sync=await readFile('sync.js','utf8');
+await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
+await writeFile('dist/server/index.js',api+'\nconst page='+JSON.stringify(page)+';\nconst syncScript='+JSON.stringify(sync)+';\n'+worker);
+await cp('.openai/hosting.json','dist/.openai/hosting.json');await cp('drizzle','dist/drizzle',{recursive:true});
+console.log('Built shared Testimonials app');

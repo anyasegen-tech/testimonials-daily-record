@@ -1,0 +1,321 @@
+<div class="viz-dotted-background" style="padding:8px">
+<section id="testimonial-analytics" aria-label="Daily testimonial tiles">
+  <style>
+    #testimonial-analytics{--td-bg:light-dark(#ffffff,#1c1c1e);--td-text:light-dark(#1d1d1f,#f5f5f7);--td-muted:light-dark(#777780,#a5a5ae);--td-pill:light-dark(#f3f3f6,#2b2b30);--td-auto-bg:light-dark(#edf4fd,#202f42);--td-blue:light-dark(#0060c8,#8abcff);--td-danger:light-dark(#b42318,#ffaaa0);background:var(--td-bg);color:var(--td-text);padding:25px 25px 22px;font:14px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;color-scheme:inherit;border-radius:14px}
+    #testimonial-analytics *{box-sizing:border-box}
+    #testimonial-analytics h2{font-size:24px;letter-spacing:-.7px;line-height:1.3;font-weight:600;margin:0;color:var(--td-text)}
+    #testimonial-analytics .td-subtitle{font-size:12px;color:var(--td-muted);margin:5px 0 0;line-height:1.5}
+    #testimonial-analytics .td-heading{padding-right:90px;margin-bottom:31px}
+    #testimonial-analytics .td-day+.td-day{margin-top:33px}
+    #testimonial-analytics .td-date-heading{display:flex;align-items:center;gap:10px;margin-bottom:19px;flex-wrap:wrap}
+    #testimonial-analytics .td-date-heading h3{font-size:14px;font-weight:600;line-height:1.4;letter-spacing:-.15px;margin:0;color:var(--td-text)}
+    #testimonial-analytics .td-weekday{font-size:11px;color:var(--td-muted);line-height:1.5}
+    #testimonial-analytics .td-columns,#testimonial-analytics .td-category-row,#testimonial-analytics .td-totals{display:grid;grid-template-columns:96px repeat(4,minmax(0,1fr));gap:10px;align-items:center}
+    #testimonial-analytics .td-columns{margin-bottom:8px}
+    #testimonial-analytics .td-columns>span{font-size:10px;color:var(--td-muted);text-align:center;line-height:1.5}
+    #testimonial-analytics .td-columns>span.td-auto-label{color:var(--td-blue)}
+    #testimonial-analytics .td-category-row+.td-category-row{margin-top:9px}
+    #testimonial-analytics .td-category-name{display:inline-flex;align-items:center;justify-content:center;width:88px;min-height:39px;padding:7px 9px;border-radius:11px;background:var(--td-pill);font-size:10px;color:var(--td-text);font-weight:600;line-height:1.5;letter-spacing:.75px}
+    #testimonial-analytics .td-field{min-width:0;text-align:center}
+    #testimonial-analytics .td-mobile-label{display:none}
+    #testimonial-analytics .td-number,#testimonial-analytics .td-output{display:block;border:0;width:100%;min-width:0;height:39px;padding:7px 4px;border-radius:11px;background:var(--td-pill);color:var(--td-text);font:500 14px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;line-height:25px;text-align:center;font-variant-numeric:tabular-nums}
+    #testimonial-analytics .td-output{background:var(--td-auto-bg);color:var(--td-blue)}
+    #testimonial-analytics .td-number[aria-invalid=true],#testimonial-analytics .td-invalid{color:var(--td-danger)}
+    #testimonial-analytics .td-totals{margin-top:13px;padding-top:0}
+    #testimonial-analytics .td-total-label{font-size:10px;color:var(--td-muted);line-height:1.5}
+    #testimonial-analytics .td-totals output{font-size:12px;line-height:1.6;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;color:var(--td-text)}
+    #testimonial-analytics .td-totals output[data-daily=bank]{color:var(--td-blue)}
+    #testimonial-analytics .td-bottom{display:flex;justify-content:center;margin-top:33px}
+    #testimonial-analytics .td-add-date{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:9px 14px;border:0;border-radius:11px;background:var(--td-pill);color:var(--td-text);font:500 12px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;line-height:1.5}
+    #testimonial-analytics .td-add-date svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
+    #testimonial-analytics .td-next-date{font-weight:400;font-size:11px;color:var(--td-muted);margin-left:5px}
+    #testimonial-analytics .td-error{font-size:11px;line-height:1.6;margin:16px 0 0;color:var(--td-danger)}
+    #testimonial-analytics .td-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    #testimonial-analytics [hidden]{display:none!important}
+    #testimonial-analytics.td-compact .td-number,#testimonial-analytics.td-compact .td-output{height:33px;padding-top:4px;padding-bottom:4px}
+    #testimonial-analytics.td-compact .td-day+.td-day{margin-top:25px}
+    @media(max-width:560px){#testimonial-analytics{padding:22px 16px}#testimonial-analytics .td-heading{margin-bottom:27px}#testimonial-analytics h2{font-size:22px}#testimonial-analytics .td-columns{display:none}#testimonial-analytics .td-category-row,#testimonial-analytics .td-totals{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#testimonial-analytics .td-category-name{grid-column:1/-1;margin-bottom:2px;font-size:10.5px}#testimonial-analytics .td-mobile-label{display:block;color:var(--td-muted);font-size:10px;line-height:1.4;margin-bottom:5px;min-height:14px;white-space:nowrap}#testimonial-analytics .td-field[data-field-name=bank] .td-mobile-label{color:var(--td-blue)}#testimonial-analytics .td-category-row+.td-category-row{margin-top:16px}#testimonial-analytics .td-total-label{grid-column:1/-1;margin-bottom:0}#testimonial-analytics .td-totals{row-gap:5px;margin-top:16px}#testimonial-analytics .td-day+.td-day{margin-top:34px}#testimonial-analytics .td-date-heading{margin-bottom:17px}}
+    @media(max-width:350px){#testimonial-analytics{padding-left:12px;padding-right:12px}#testimonial-analytics .td-category-row,#testimonial-analytics .td-totals{column-gap:5px}#testimonial-analytics .td-mobile-label{font-size:9.5px}}
+    @media(pointer:coarse){#testimonial-analytics .td-number,#testimonial-analytics .td-output{height:44px;font-size:16px;padding-top:9px}#testimonial-analytics .td-add-date{min-height:44px}}
+    #testimonial-analytics{--td-hover:light-dark(#e8e8ee,#3a3a42)}
+    #testimonial-analytics .td-kicker{font-size:9px;font-weight:600;letter-spacing:1.35px;color:var(--td-muted);line-height:1.5;margin:0 0 7px}
+    #testimonial-analytics .td-header-meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:10px;font-size:11px;color:var(--td-muted);line-height:1.6}
+    #testimonial-analytics .td-day-count{padding:2px 7px;border-radius:6px;background:var(--td-pill);font-size:10px;color:var(--td-muted)}
+    #testimonial-analytics .td-date-heading{gap:10px;margin-bottom:17px}
+    #testimonial-analytics .td-date-number{width:41px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--td-pill);font-size:21px;letter-spacing:-.5px;font-weight:600;line-height:1;color:var(--td-text);font-variant-numeric:tabular-nums}
+    #testimonial-analytics .td-date-copy h3{font-size:10.5px;letter-spacing:.8px;line-height:1.5;font-weight:600;color:var(--td-text)}
+    #testimonial-analytics .td-date-copy .td-weekday{display:block;font-size:11px;margin-top:2px}
+    #testimonial-analytics .td-columns>span{font-size:11px;font-weight:500}
+    #testimonial-analytics .td-columns>span:first-child{text-align:left;padding-left:4px;color:var(--td-muted)}
+    #testimonial-analytics .td-stepper{display:grid;grid-template-columns:36px minmax(24px,1fr) 36px;align-items:center;height:39px;border-radius:11px;background:var(--td-pill)}
+    #testimonial-analytics .td-step{display:flex;align-items:center;justify-content:center;justify-self:center;width:28px;height:31px;border:0;padding:0;background:transparent;border-radius:8px;color:var(--td-muted);font:400 18px -apple-system,BlinkMacSystemFont,sans-serif;line-height:1}
+    #testimonial-analytics .td-step:hover:not(:disabled){background:var(--td-hover);color:var(--td-text)}
+    #testimonial-analytics .td-step:disabled{opacity:.3}
+    #testimonial-analytics .td-stepper .td-number{height:39px;max-width:none;padding:0;line-height:39px;border-radius:7px;background:transparent;appearance:textfield;font-size:14px}
+    #testimonial-analytics .td-number::-webkit-inner-spin-button,#testimonial-analytics .td-number::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+    #testimonial-analytics .td-total-field{text-align:center;min-width:0}
+    #testimonial-analytics .td-total-field output{display:block}
+    #testimonial-analytics .td-total-mobile-label{display:none}
+    @media(max-width:720px){#testimonial-analytics .td-columns{display:none}#testimonial-analytics .td-category-row,#testimonial-analytics .td-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#testimonial-analytics .td-category-name{grid-column:1/-1;margin-bottom:1px;min-height:28px;width:max-content;padding:5px 9px;font-size:10px}#testimonial-analytics .td-mobile-label{display:block;text-align:left;color:var(--td-muted);font-size:11px;font-weight:400;margin:0 0 6px 2px;min-height:0;line-height:1.5;white-space:normal}#testimonial-analytics .td-field[data-field-name=bank] .td-mobile-label{color:var(--td-blue)}#testimonial-analytics .td-category-row+.td-category-row{margin-top:17px}#testimonial-analytics .td-total-label{grid-column:1/-1;margin-bottom:0}#testimonial-analytics .td-totals{margin-top:18px;row-gap:8px}#testimonial-analytics .td-total-field{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px}#testimonial-analytics .td-total-mobile-label{display:block;font-size:10px;line-height:1.5;color:var(--td-muted)}#testimonial-analytics .td-day+.td-day{margin-top:32px}}
+    @media(pointer:coarse){#testimonial-analytics .td-stepper{height:44px;grid-template-columns:44px minmax(44px,1fr) 44px}#testimonial-analytics .td-step{height:44px;width:44px;font-size:20px}#testimonial-analytics .td-stepper .td-number{height:44px;line-height:44px;font-size:16px;padding:0}}
+    #testimonial-analytics.td-compact .td-stepper,#testimonial-analytics.td-compact .td-stepper .td-number{height:35px;line-height:35px}
+    #testimonial-analytics.td-compact .td-step{height:29px}
+    #testimonial-analytics.td-compact .td-output{height:35px;padding-top:5px;padding-bottom:5px}
+    @media(pointer:coarse){#testimonial-analytics.td-compact .td-stepper,#testimonial-analytics.td-compact .td-stepper .td-number,#testimonial-analytics.td-compact .td-step,#testimonial-analytics.td-compact .td-output{height:44px;line-height:44px;padding-top:0;padding-bottom:0}}
+    #testimonial-analytics .td-step svg{display:block;width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;margin:0}
+    #testimonial-analytics .td-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:0;margin-bottom:30px;min-height:34px;flex-wrap:wrap}
+    #testimonial-analytics .td-heading .td-header-meta{margin-top:0;margin-left:auto;font-size:12px;line-height:1.5;white-space:nowrap;color:var(--td-muted)}
+    @media(max-width:420px){#testimonial-analytics .td-heading{gap:9px;margin-bottom:26px}#testimonial-analytics .td-heading h2{font-size:21px}#testimonial-analytics .td-heading .td-header-meta{font-size:10px}}
+    #testimonial-analytics{--td-scroll:light-dark(#ccccd3,#50505a)}
+    #testimonial-analytics .td-heading{margin-bottom:17px}
+    #testimonial-analytics .td-heading .td-header-meta{gap:12px}
+    #testimonial-analytics .td-today{border:0;border-radius:8px;background:var(--td-pill);color:var(--td-blue);padding:6px 10px;min-height:31px;font:500 11px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;line-height:1.5}
+    #testimonial-analytics .td-today:hover:not(:disabled){background:var(--td-hover)}
+    #testimonial-analytics .td-today:disabled{color:var(--td-muted);opacity:.45}
+    #testimonial-analytics .td-scroll-region{position:relative;height:520px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--td-scroll) transparent;padding:0 10px 12px 0;scroll-padding-top:8px}
+    #testimonial-analytics .td-scroll-region::-webkit-scrollbar{width:5px}
+    #testimonial-analytics .td-scroll-region::-webkit-scrollbar-thumb{border-radius:5px;background:var(--td-scroll)}
+    #testimonial-analytics .td-date-heading{position:sticky;top:0;z-index:2;background:var(--td-bg);padding:9px 0;margin-bottom:9px}
+    #testimonial-analytics .td-is-today .td-date-number{background:var(--td-auto-bg);color:var(--td-blue)}
+    #testimonial-analytics .td-in-day-today{font-size:9px;line-height:1.5;padding:3px 7px;background:var(--td-auto-bg);color:var(--td-blue);border-radius:6px;margin-left:2px}
+    #testimonial-analytics .td-bottom{margin-top:19px}
+    @media(max-width:420px){#testimonial-analytics .td-heading .td-header-meta{font-size:10px;gap:8px}#testimonial-analytics .td-scroll-region{height:500px;padding-right:7px}}
+    @media(pointer:coarse){#testimonial-analytics .td-today{min-height:44px;padding-left:12px;padding-right:12px}}
+    #testimonial-analytics{--td-calendar-active:light-dark(#0067d9,#459aff);--td-calendar-ink:light-dark(#ffffff,#101c2e);--td-picker-shadow:light-dark(#00000020,#00000080)}
+    #testimonial-analytics .td-heading{position:relative;z-index:5}
+    #testimonial-analytics .td-heading .td-header-meta{position:relative;gap:8px}
+    #testimonial-analytics .td-calendar-trigger{display:flex;align-items:center;justify-content:center;width:33px;height:33px;padding:0;border:0;border-radius:8px;background:var(--td-pill);color:var(--td-text)}
+    #testimonial-analytics .td-calendar-trigger[aria-expanded=true]{background:var(--td-auto-bg);color:var(--td-blue)}
+    #testimonial-analytics .td-calendar-trigger svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    #testimonial-analytics .td-picker{position:absolute;right:0;top:calc(100% + 10px);width:266px;padding:15px;background:var(--td-bg);border-radius:14px;box-shadow:0 9px 32px var(--td-picker-shadow);z-index:30;text-align:left;white-space:normal}
+    #testimonial-analytics .td-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;margin-bottom:10px}
+    #testimonial-analytics .td-picker-heading h4{margin:0;font-size:12px;font-weight:600;color:var(--td-text);line-height:1.6;flex:1;text-align:center;letter-spacing:-.15px}
+    #testimonial-analytics .td-month-arrow{display:flex;align-items:center;justify-content:center;width:27px;height:27px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--td-muted)}
+    #testimonial-analytics .td-month-arrow:hover{background:var(--td-pill)}
+    #testimonial-analytics .td-month-arrow svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    #testimonial-analytics .td-picker-weekdays,#testimonial-analytics .td-picker-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+    #testimonial-analytics .td-picker-weekdays{margin-bottom:5px}
+    #testimonial-analytics .td-picker-weekdays span{font-size:9px;color:var(--td-muted);line-height:1.5;text-align:center;padding:3px 0}
+    #testimonial-analytics .td-picker-day{position:relative;display:flex;align-items:center;justify-content:center;width:31px;height:31px;justify-self:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--td-text);font:400 11px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;line-height:1;font-variant-numeric:tabular-nums}
+    #testimonial-analytics .td-picker-day:hover{background:var(--td-pill)}
+    #testimonial-analytics .td-picker-day.td-calendar-today{color:var(--td-blue);font-weight:600}
+    #testimonial-analytics .td-picker-day.td-calendar-today::after{content:'';position:absolute;bottom:3px;left:calc(50% - 1px);width:2px;height:2px;background:currentColor;border-radius:50%}
+    #testimonial-analytics .td-picker-day[aria-pressed=true]{background:var(--td-calendar-active);color:var(--td-calendar-ink);font-weight:500}
+    #testimonial-analytics .td-calendar-gap{height:31px}
+    #testimonial-analytics .td-picker-heading.td-single-month{justify-content:center}
+    @media(pointer:coarse){#testimonial-analytics .td-calendar-trigger{width:44px;height:44px}#testimonial-analytics .td-picker{width:300px;padding:10px}#testimonial-analytics .td-picker-day{width:40px;height:42px;font-size:12px}#testimonial-analytics .td-picker-weekdays,#testimonial-analytics .td-picker-days{gap:0}#testimonial-analytics .td-month-arrow{width:40px;height:40px}}
+    @media(max-width:350px){#testimonial-analytics .td-picker{width:278px;right:-3px;padding:6px}#testimonial-analytics .td-picker-day{width:37px;height:41px}}
+    #testimonial-analytics{--td-grid:light-dark(#e9e9ef,#34343c);--td-backdrop:light-dark(#14142040,#00000080)}
+    #testimonial-analytics .td-analytics{width:min(650px,calc(100% - 24px));max-height:90%;overflow:auto;padding:24px;border:0;border-radius:20px;background:var(--td-bg);color:var(--td-text);box-shadow:0 18px 70px var(--td-picker-shadow);font:14px -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif}
+    #testimonial-analytics .td-analytics::backdrop{background:var(--td-backdrop);backdrop-filter:blur(5px)}
+    #testimonial-analytics .td-analysis-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    #testimonial-analytics .td-analysis-heading h3{font-size:22px;line-height:1.4;letter-spacing:-.6px;font-weight:600;margin:0}
+    #testimonial-analytics .td-analysis-range{font-size:11px;color:var(--td-muted);margin:3px 0 26px;line-height:1.6}
+    #testimonial-analytics .td-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;line-height:1.5;margin-bottom:12px}
+    #testimonial-analytics .td-chart-heading>span:first-child{display:flex;align-items:center;gap:6px;color:var(--td-muted)}
+    #testimonial-analytics [data-chart-value]{font-variant-numeric:tabular-nums;color:var(--td-blue);min-height:17px}
+    #testimonial-analytics .td-line-dot{width:6px;height:6px;border-radius:50%;background:var(--td-blue)}
+    #testimonial-analytics .td-chart{width:100%;height:208px;margin-bottom:24px;touch-action:pan-y}
+    #testimonial-analytics .td-chart svg{display:block;width:100%;height:100%;overflow:visible}
+    #testimonial-analytics .td-chart text{font:10px -apple-system,BlinkMacSystemFont,sans-serif;fill:var(--td-muted)}
+    #testimonial-analytics .td-chart-grid{stroke:var(--td-grid);stroke-width:1;stroke-dasharray:2 4}
+    #testimonial-analytics .td-chart-line{stroke:var(--td-blue);stroke-width:2.3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+    #testimonial-analytics .td-chart-crosshair{stroke:var(--td-muted);stroke-width:1;stroke-dasharray:3 4}
+    #testimonial-analytics .td-chart-point{fill:var(--td-blue);stroke:var(--td-bg);stroke-width:2}
+    #testimonial-analytics .td-analysis-row{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr));gap:10px;align-items:center;margin-top:10px}
+    #testimonial-analytics .td-analysis-labels{font-size:11px;text-align:center;color:var(--td-muted);margin-bottom:12px}
+    #testimonial-analytics .td-analysis-row output{padding:12px 4px;background:var(--td-pill);border-radius:11px;text-align:center;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+    #testimonial-analytics .td-analysis-total{margin-top:17px;font-size:11px;color:var(--td-muted)}
+    #testimonial-analytics .td-analysis-total output{background:transparent;color:var(--td-text);font-size:16px;font-weight:600;padding:6px 0}
+    #testimonial-analytics .td-location-button{margin-left:auto;flex:none}
+    #testimonial-analytics .td-location-badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+    #testimonial-analytics .td-location-badge{display:inline-flex;align-items:center;gap:6px;border-radius:7px;background:var(--td-pill);color:var(--td-muted);padding:5px 8px;font-size:11px;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
+    #testimonial-analytics .td-location-form{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+    #testimonial-analytics .td-location-form label{width:100%;font-size:12px;color:var(--td-muted)}
+    #testimonial-analytics .td-location-form input{flex:1;min-width:100px;background:var(--td-pill);color:var(--td-text);border:0;border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+    #testimonial-analytics .td-location-add{border:0;border-radius:10px;background:var(--td-auto-bg);color:var(--td-blue);padding:10px 16px;font:500 13px -apple-system,BlinkMacSystemFont,sans-serif}
+    #testimonial-analytics .td-location-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+    #testimonial-analytics .td-location-remove{border:0;padding:2px;background:transparent;color:var(--td-muted);display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none}
+    #testimonial-analytics .td-location-remove svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+    #testimonial-analytics .td-analysis-metric-name{display:none}
+    #testimonial-analytics .td-day+.td-day{border-top:1px dashed var(--td-scroll);padding-top:19px;margin-top:24px}
+    @media(max-width:480px){#testimonial-analytics .td-analytics{padding:20px 16px}#testimonial-analytics .td-analysis-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#testimonial-analytics .td-analysis-row .td-category-name{grid-column:1/-1;margin-top:7px}#testimonial-analytics .td-analysis-labels{display:none}#testimonial-analytics .td-analysis-metric-name{display:block;font-size:10px;color:var(--td-muted);margin-bottom:5px;font-weight:400}#testimonial-analytics .td-analysis-total>span{grid-column:1/-1}#testimonial-analytics .td-analysis-row output{font-size:17px}#testimonial-analytics .td-chart{height:190px}}
+  </style>
+  <div class="td-heading"><h2>Testimonials</h2><div class="td-header-meta"><button class="td-today cursor-interaction" data-today type="button">Today</button><button type="button" class="td-calendar-trigger cursor-interaction" data-calendar-trigger aria-label="Choose a recorded date" aria-haspopup="dialog" aria-expanded="false" aria-controls="testimonial-record-date-picker"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2"></rect><path d="M6.5 2.5v4m7-4v4M3 8.5h14"></path><circle cx="10" cy="12.5" r="1" fill="currentColor" stroke="none"></circle></svg></button><div class="td-picker" id="testimonial-record-date-picker" data-picker role="dialog" aria-label="Choose a recorded date" hidden><div class="td-picker-heading" data-picker-heading><button type="button" class="td-month-arrow cursor-interaction" data-previous-month aria-label="Previous recorded month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"></path></svg></button><h4 data-picker-title>December 2026</h4><button type="button" class="td-month-arrow cursor-interaction" data-next-month aria-label="Next recorded month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button></div><div class="td-picker-weekdays" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="td-picker-days" data-picker-days></div></div></div></div>
+  <div class="td-scroll-region" data-scroll-region role="region" aria-label="Scrollable testimonial records from 1 to 24 December 2026"><div data-days></div></div>
+  <button type="button" class="td-calendar-trigger cursor-interaction" data-open-analytics aria-label="Open testimonial analytics" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 3.5v13h13M6.5 12l3-4 3 2 4-6"></path></svg></button>
+  <dialog class="td-analytics" data-analytics aria-labelledby="td-analytics-title">
+    <div class="td-analysis-heading"><h3 id="td-analytics-title">Analytics</h3><button type="button" class="td-calendar-trigger cursor-interaction" data-close-analytics aria-label="Close analytics"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg></button></div>
+    <p class="td-analysis-range" data-analysis-range></p>
+    <div class="td-chart-heading"><span><span class="td-line-dot"></span>Collected per day</span><span data-chart-value></span></div>
+    <div class="td-chart" data-chart><svg data-chart-svg role="img" aria-label="Daily collected testimonials"></svg></div>
+    <div class="td-analysis-totals" data-analysis-totals></div>
+  </dialog>
+  <dialog class="td-analytics" data-locations-dialog aria-labelledby="td-locations-title">
+    <div class="td-analysis-heading"><h3 id="td-locations-title">Locations</h3><button type="button" class="td-calendar-trigger cursor-interaction" data-close-locations aria-label="Close locations"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg></button></div>
+    <p class="td-analysis-range" data-location-date></p>
+    <form class="td-location-form" data-location-form><label for="td-new-location">Add a location</label><input id="td-new-location" data-location-input type="text" maxlength="80" placeholder="Location name" autocomplete="off" required><button type="submit" class="td-location-add cursor-interaction">Add</button></form>
+    <div class="td-location-list" data-location-list aria-live="polite"></div>
+  </dialog>
+  <p class="td-error" data-error role="alert" hidden></p>
+  <span class="td-sr" data-live aria-live="polite"></span>
+  <script>
+    (()=>{
+      const root=document.getElementById('testimonial-analytics');
+      const q=selector=>root.querySelector(selector);
+      q('.td-header-meta').append(q('[data-open-analytics]'));
+      const calendarSvg=q('[data-calendar-trigger] svg');
+      calendarSvg.setAttribute('viewBox','0 0 24 24');
+      calendarSvg.innerHTML='<rect x="3.5" y="5" width="17" height="16" rx="3"></rect><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"></path>';
+      function makeDecember(){return Array.from({length:24},(_,index)=>({date:'2026-12-'+String(index+1).padStart(2,'0'),civilian:[0,0,0],army:[0,0,0]}));}
+      const defaults=makeDecember();
+      let days=JSON.parse(JSON.stringify(defaults)),structure='',timer,pickerMonth='',selectedDate='',locationDate='';
+      const preferences={spacing:'Comfortable'};
+      const categories=[['civilian','Civilian'],['army','Army']];
+      const fields=[['collected','Collected'],['edited','Edited'],['posted','Posted'],['bank','In Bank']];
+      const indices={collected:0,edited:1,posted:2};
+      const dateFormat=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+      const weekdayFormat=new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:'UTC'});
+      const numberFormat=new Intl.NumberFormat('en-IN');
+      function metrics(row){return {collected:row[0],edited:row[1],posted:row[2],bank:row[0]-row[1]};}
+      function totals(rows){return rows.reduce((sum,row)=>{const m=metrics(row);for(const field of ['collected','edited','posted','bank'])sum[field]+=m[field];return sum;},{collected:0,edited:0,posted:0,bank:0});}
+      function bounds(row,field){return {min:field==='collected'?row[1]:field==='edited'?row[2]:0,max:field==='edited'?row[0]:field==='posted'?row[1]:Number.MAX_SAFE_INTEGER};}
+      function stepSymbol(increase){return '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 8h8'+(increase?'M8 4v8':'')+'"></path></svg>';}
+      function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(new Date(value+'T12:00:00Z').getTime())&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;}
+      function label(date){return dateFormat.format(new Date(date+'T12:00:00Z'));}
+      function extendDates(throughDate){const end=throughDate>'2026-12-24'?throughDate:'2026-12-24';let changed=false;while(days[days.length-1].date<end){const next=new Date(days[days.length-1].date+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);days.push({date:next.toISOString().slice(0,10),civilian:[0,0,0],army:[0,0,0]});changed=true;}return changed;}
+      function todayDate(now=new Date()){try{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Calcutta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const get=type=>parts.find(part=>part.type===type).value;return get('year')+'-'+get('month')+'-'+get('day');}catch{return '2026-12-23';}}
+      function jumpToDate(date,smooth=true){const target=root.querySelector('[data-date="'+date+'"]');if(!target)return null;const region=q('[data-scroll-region]'),top=Math.max(0,Math.min(target.offsetTop-8,region.scrollHeight-region.clientHeight));region.scrollTo({top,behavior:smooth&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});return top;}
+      function availableMonths(records){return [...new Set(records.map(day=>day.date.slice(0,7)))].sort();}
+      function recordedMonth(records,month){return records.filter(day=>day.date.startsWith(month+'-')).map(day=>day.date).sort();}
+      function renderPicker(){
+        const months=availableMonths(days);if(!months.includes(pickerMonth))pickerMonth=(selectedDate||days[days.length-1].date).slice(0,7);
+        const index=months.indexOf(pickerMonth),dates=recordedMonth(days,pickerMonth),container=q('[data-picker-days]');container.replaceChildren();
+        q('[data-picker-title]').textContent=new Intl.DateTimeFormat('en-IN',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(pickerMonth+'-01T12:00:00Z'));
+        q('[data-previous-month]').hidden=index===0;q('[data-next-month]').hidden=index===months.length-1;q('[data-picker-heading]').classList.toggle('td-single-month',months.length===1);
+        if(dates.length){const leading=(new Date(dates[0]+'T12:00:00Z').getUTCDay()+6)%7;for(let i=0;i<leading;i++){const gap=document.createElement('span');gap.className='td-calendar-gap';gap.setAttribute('aria-hidden','true');container.append(gap);}}
+        for(const date of dates){const button=document.createElement('button');button.type='button';button.className='td-picker-day cursor-interaction'+(date===todayDate()?' td-calendar-today':'');button.dataset.pickDate=date;button.textContent=String(Number(date.slice(8)));button.setAttribute('aria-label',label(date)+(date===todayDate()?', today':''));button.setAttribute('aria-pressed',String(date===selectedDate));container.append(button);}
+      }
+      function closePicker(returnFocus=false){q('[data-picker]').hidden=true;q('[data-calendar-trigger]').setAttribute('aria-expanded','false');if(returnFocus)q('[data-calendar-trigger]').focus();}
+      function openPicker(){pickerMonth=(days.some(day=>day.date===selectedDate)?selectedDate:days[days.length-1].date).slice(0,7);renderPicker();q('[data-picker]').hidden=false;q('[data-calendar-trigger]').setAttribute('aria-expanded','true');const focus=root.querySelector('[data-pick-date="'+selectedDate+'"]')||q('[data-picker-days] button');if(focus)focus.focus();}
+      function render(){
+        root.classList.toggle('td-compact',preferences.spacing==='Compact');const today=todayDate();extendDates(today);
+        if(!days.some(day=>day.date===selectedDate))selectedDate=days.some(day=>day.date===today)?today:days[days.length-1].date;
+        const key=days.map(day=>day.date).join('|');
+        if(key!==structure){
+          q('[data-days]').replaceChildren();
+          for(const day of days){
+            const section=document.createElement('section');section.className='td-day';section.dataset.date=day.date;section.setAttribute('aria-label',label(day.date));
+            const dateObject=new Date(day.date+'T12:00:00Z');
+            const monthYear=new Intl.DateTimeFormat('en-IN',{month:'short',year:'numeric',timeZone:'UTC'}).format(dateObject).toUpperCase();
+            let html='<div class="td-date-heading"><div class="td-date-number" aria-hidden="true">'+dateObject.getUTCDate()+'</div><div class="td-date-copy"><h3>'+monthYear+'</h3><span class="td-weekday">'+weekdayFormat.format(dateObject)+'</span></div><span class="td-in-day-today" data-today-marker hidden>Today</span></div><div class="td-columns" aria-hidden="true"><span>Category</span>'+fields.map(([field,name])=>'<span'+(field==='bank'?' class="td-auto-label"':'')+'>'+name+'</span>').join('')+'</div>';
+            for(const [category,name] of categories){
+              html+='<div class="td-category-row"><div class="td-category-name">'+name.toUpperCase()+'</div>';
+              for(const [field,title] of fields){
+                html+='<div class="td-field" data-field-name="'+field+'"><span class="td-mobile-label">'+title+'</span>';
+                if(field==='bank')html+='<output class="td-output" data-category="'+category+'" data-output="'+field+'" aria-label="'+label(day.date)+', '+name+', '+title+', automatically calculated"></output>';
+                else html+='<div class="td-stepper" data-stepper data-category="'+category+'" data-field="'+field+'"><button type="button" class="td-step cursor-interaction" data-step="-1" aria-label="Decrease '+name+' '+title+' for '+label(day.date)+'">'+stepSymbol(false)+'</button><input class="td-number" type="number" min="0" step="1" inputmode="numeric" data-category="'+category+'" data-field="'+field+'" aria-label="'+label(day.date)+', '+name+', '+title+'"><button type="button" class="td-step cursor-interaction" data-step="1" aria-label="Increase '+name+' '+title+' for '+label(day.date)+'">'+stepSymbol(true)+'</button></div>';
+                html+='</div>';
+              }
+              html+='</div>';
+            }
+            html+='<div class="td-totals"><span class="td-total-label">Daily total</span>'+fields.map(([field,title])=>'<div class="td-total-field"><span class="td-total-mobile-label">'+title+'</span><output data-daily="'+field+'" aria-label="'+label(day.date)+', daily total '+title+'"></output></div>').join('')+'</div>';
+            section.innerHTML=html;
+            const locationButton=document.createElement('button');locationButton.type='button';locationButton.className='td-calendar-trigger td-location-button cursor-interaction';locationButton.dataset.editLocations=day.date;locationButton.setAttribute('aria-label','Edit locations for '+label(day.date));locationButton.setAttribute('aria-haspopup','dialog');locationButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>';section.querySelector('.td-date-heading').append(locationButton);
+            const badges=document.createElement('div');badges.className='td-location-badges';badges.dataset.locationBadges='';section.querySelector('.td-date-heading').after(badges);
+            q('[data-days]').append(section);
+          }
+          structure=key;
+        }
+        const errors=[];
+        for(const day of days){
+          const section=root.querySelector('[data-date="'+day.date+'"]');
+          const badges=section.querySelector('[data-location-badges]');badges.replaceChildren();for(const name of day.locations||[]){const badge=document.createElement('span');badge.className='td-location-badge';badge.textContent=name;badges.append(badge);}badges.hidden=!(day.locations||[]).length;
+          const isToday=day.date===today;section.classList.toggle('td-is-today',isToday);section.querySelector('[data-today-marker]').hidden=!isToday;
+          for(const [category,name] of categories){
+            const row=day[category],m=metrics(row);
+            section.querySelectorAll('input[data-category="'+category+'"]').forEach(input=>{
+              const value=row[indices[input.dataset.field]];if(input.valueAsNumber!==value)input.value=String(value);
+              const error=input.dataset.field==='edited'&&row[1]>row[0]?'Edited exceeds collected.':input.dataset.field==='posted'&&row[2]>row[1]?'Posted exceeds edited.':'';
+              input.setCustomValidity(error);input.setAttribute('aria-invalid',String(!!error));if(error)errors.push(label(day.date)+' · '+name+': '+error);
+            });
+            section.querySelectorAll('[data-stepper][data-category="'+category+'"]').forEach(stepper=>{const field=stepper.dataset.field,value=row[indices[field]],limit=bounds(row,field);stepper.querySelector('[data-step="-1"]').disabled=value<=limit.min;stepper.querySelector('[data-step="1"]').disabled=value>=limit.max;});
+            section.querySelectorAll('[data-output][data-category="'+category+'"]').forEach(output=>{const value=m[output.dataset.output];output.textContent=numberFormat.format(value);output.classList.toggle('td-invalid',value<0);});
+          }
+          const total=totals([day.civilian,day.army]);section.querySelectorAll('[data-daily]').forEach(output=>{const value=total[output.dataset.daily];output.textContent=numberFormat.format(value);output.classList.toggle('td-invalid',value<0);});
+        }
+        if(!q('[data-picker]').hidden)renderPicker();
+        q('[data-today]').disabled=!days.some(day=>day.date===today);q('[data-today]').setAttribute('aria-label',q('[data-today]').disabled?'Today is outside this record range':'Scroll to today, '+label(today));
+        q('[data-scroll-region]').setAttribute('aria-label','Scrollable testimonial records, '+label(days[0].date)+' to '+label(days[days.length-1].date));
+        q('[data-error]').textContent=errors[0]||'';q('[data-error]').hidden=!errors.length;
+        if(q('[data-analytics]').open)renderAnalytics();
+      }
+      function aggregateRecords(records){return {civilian:totals(records.map(day=>day.civilian)),army:totals(records.map(day=>day.army)),total:totals(records.flatMap(day=>[day.civilian,day.army]))};}
+      let chartGeometry=null;
+      function drawCollectedChart(){
+        if(!q('[data-analytics]').open)return;
+        const host=q('[data-chart]'),svg=q('[data-chart-svg]'),width=Math.max(200,host.clientWidth),height=host.clientHeight,left=29,right=12,top=13,bottom=height-28;
+        const values=days.map(day=>day.civilian[0]+day.army[0]),ceiling=Math.max(4,Math.ceil(Math.max(...values)/4)*4),x=index=>left+(width-left-right)*index/Math.max(1,days.length-1),y=value=>bottom-(bottom-top)*value/ceiling;
+        svg.setAttribute('viewBox','0 0 '+width+' '+height);svg.setAttribute('aria-label','Testimonials collected each day. '+days.map((day,index)=>label(day.date)+': '+values[index]).join('; '));
+        let markup='';
+        for(let tick=0;tick<=4;tick++){const value=ceiling*tick/4,at=y(value);markup+='<line class="td-chart-grid" x1="'+left+'" y1="'+at+'" x2="'+(width-right)+'" y2="'+at+'"/><text x="'+(left-9)+'" y="'+(at+3)+'" text-anchor="end">'+numberFormat.format(value)+'</text>';}
+        const tickIndices=width>400?[0,Math.round((days.length-1)/3),Math.round(2*(days.length-1)/3),days.length-1]:[0,Math.round((days.length-1)/2),days.length-1];
+        for(const index of new Set(tickIndices)){const day=days[index],text=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(day.date+'T12:00:00Z'));markup+='<text x="'+x(index)+'" y="'+(height-6)+'" text-anchor="'+(index===0?'start':index===days.length-1?'end':'middle')+'">'+text+'</text>';}
+        markup+='<path class="td-chart-line" d="'+values.map((value,index)=>(index?'L':'M')+x(index).toFixed(2)+' '+y(value).toFixed(2)).join(' ')+'"/><g data-chart-highlight hidden><line class="td-chart-crosshair" data-chart-crosshair y1="'+top+'" y2="'+bottom+'"/><circle class="td-chart-point" data-chart-point r="4"/></g>';
+        svg.innerHTML=markup;chartGeometry={width,left,right,x,y,values};
+        const latest=days.length-1;q('[data-chart-value]').textContent=label(days[latest].date)+' · '+numberFormat.format(values[latest]);
+      }
+      function renderAnalytics(){
+        q('[data-analysis-range]').textContent=label(days[0].date)+' – '+label(days[days.length-1].date);
+        const summary=aggregateRecords(days),columns=[['collected','Collected'],['edited','Edited'],['posted','Posted']];
+        let markup='<div class="td-analysis-row td-analysis-labels" aria-hidden="true"><span></span>'+columns.map(([,title])=>'<span>'+title+'</span>').join('')+'</div>';
+        for(const [category,name] of [...categories,['total','Total']]){markup+='<div class="td-analysis-row'+(category==='total'?' td-analysis-total':'')+'"><span'+(category!=='total'?' class="td-category-name"':'')+'>'+name.toUpperCase()+'</span>'+columns.map(([field,title])=>'<output aria-label="'+name+' '+title+'"><span class="td-analysis-metric-name">'+title+'</span>'+numberFormat.format(summary[category][field])+'</output>').join('')+'</div>';}
+        q('[data-analysis-totals]').innerHTML=markup;drawCollectedChart();
+      }
+      function save(scrollTop=q('[data-scroll-region]').scrollTop){const snapshot={modelContent:{kind:'testimonial-daily-record',version:4,rangeStart:'2026-12-01',dateMode:'automatic',selectedDate,days:days.map(day=>({date:day.date,civilian:[...day.civilian],army:[...day.army],locations:[...(day.locations||[])]})),bankRule:'collected-minus-edited'},privateContent:{spacing:preferences.spacing,layout:'scrollable-tiles',scrollTop}};if(JSON.stringify(snapshot).length<16000)window.openai?.setWidgetState?.(snapshot)?.catch(()=>{});}
+      function restore(saved){
+        const content=saved?.modelContent;
+        if(content?.kind==='testimonial-daily-record'&&[3,4].includes(content.version)&&content.rangeStart==='2026-12-01'&&Array.isArray(content.days)&&content.days.length>=24){
+          const seen=new Set();const valid=content.days.every(day=>{if(!day||!validDate(day.date)||seen.has(day.date))return false;seen.add(day.date);return ['civilian','army'].every(category=>Array.isArray(day[category])&&[3,4].includes(day[category].length)&&day[category].every(n=>Number.isSafeInteger(n)&&n>=0));});
+          if(valid)days=content.days.map(day=>({date:day.date,civilian:day.civilian.slice(0,3),army:day.army.slice(0,3),locations:Array.isArray(day.locations)?[...new Set(day.locations.filter(name=>typeof name==='string'&&name.trim()).map(name=>name.trim().slice(0,80)))]:[]})).sort((a,b)=>a.date.localeCompare(b.date));
+          if(validDate(content.selectedDate)&&days.some(day=>day.date===content.selectedDate))selectedDate=content.selectedDate;
+        }
+        if(['Comfortable','Compact'].includes(saved?.privateContent?.spacing))preferences.spacing=saved.privateContent.spacing;render();
+        if([3,4].includes(content?.version)&&Number.isFinite(saved?.privateContent?.scrollTop))q('[data-scroll-region]').scrollTop=Math.max(0,saved.privateContent.scrollTop);
+      }
+      root.addEventListener('input',event=>{
+        const input=event.target;if(!input.matches('.td-number'))return;input.setCustomValidity('');const value=input.valueAsNumber;
+        if(!Number.isSafeInteger(value)||value<0){input.setAttribute('aria-invalid','true');q('[data-error]').textContent='Enter a non-negative whole number.';q('[data-error]').hidden=false;return;}
+        const day=days.find(day=>day.date===input.closest('[data-date]').dataset.date);day[input.dataset.category][indices[input.dataset.field]]=value;render();clearTimeout(timer);timer=setTimeout(save,180);q('[data-live]').textContent=label(day.date)+' totals updated.';
+      });
+      root.addEventListener('focusout',event=>{const input=event.target;if(!input.matches('.td-number'))return;const day=days.find(day=>day.date===input.closest('[data-date]').dataset.date),value=day[input.dataset.category][indices[input.dataset.field]];if(input.valueAsNumber!==value)input.value=String(value);render();});
+      root.addEventListener('click',event=>{const button=event.target.closest('[data-step]');if(!button||button.disabled)return;const stepper=button.closest('[data-stepper]'),day=days.find(day=>day.date===stepper.closest('[data-date]').dataset.date),row=day[stepper.dataset.category],field=stepper.dataset.field,index=indices[field],limit=bounds(row,field);row[index]=Number(button.dataset.step)<0?Math.max(limit.min,row[index]-1):Math.min(limit.max,row[index]+1);render();save();q('[data-live]').textContent=label(day.date)+' '+stepper.dataset.category+' '+field+': '+row[index]+'.';});
+      function renderLocations(){const day=days.find(day=>day.date===locationDate);if(!day)return;q('[data-location-date]').textContent=label(day.date);const list=q('[data-location-list]');list.replaceChildren();for(const [index,name] of (day.locations||[]).entries()){const badge=document.createElement('span');badge.className='td-location-badge';const text=document.createElement('span');text.textContent=name;badge.append(text);const remove=document.createElement('button');remove.type='button';remove.className='td-location-remove cursor-interaction';remove.dataset.removeLocation=index;remove.setAttribute('aria-label','Remove '+name);remove.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"></path></svg>';badge.append(remove);list.append(badge);}}
+      root.addEventListener('click',event=>{const button=event.target.closest('[data-edit-locations]');if(!button)return;locationDate=button.dataset.editLocations;renderLocations();q('[data-location-input]').value='';q('[data-locations-dialog]').showModal();q('[data-location-input]').focus();});
+      q('[data-close-locations]').addEventListener('click',()=>q('[data-locations-dialog]').close());
+      q('[data-location-form]').addEventListener('submit',event=>{event.preventDefault();const input=q('[data-location-input]'),name=input.value.trim(),day=days.find(day=>day.date===locationDate);if(!name||!day)return;day.locations=day.locations||[];if(!day.locations.some(item=>item.toLocaleLowerCase()===name.toLocaleLowerCase()))day.locations.push(name);input.value='';renderLocations();render();save();input.focus();});
+      q('[data-location-list]').addEventListener('click',event=>{const button=event.target.closest('[data-remove-location]');if(!button)return;const day=days.find(day=>day.date===locationDate);day.locations.splice(Number(button.dataset.removeLocation),1);renderLocations();render();save();q('[data-location-input]').focus();});
+      q('[data-today]').addEventListener('click',()=>{selectedDate=todayDate();closePicker();const top=jumpToDate(selectedDate);if(top!==null){save(top);q('[data-live]').textContent='Showing today, '+label(selectedDate)+'.';}});
+      q('[data-calendar-trigger]').addEventListener('click',()=>q('[data-picker]').hidden?openPicker():closePicker());
+      q('[data-open-analytics]').addEventListener('click',()=>{closePicker();q('[data-analytics]').showModal();renderAnalytics();});
+      q('[data-close-analytics]').addEventListener('click',()=>q('[data-analytics]').close());
+      q('[data-analytics]').addEventListener('click',event=>{if(event.target!==q('[data-analytics]'))return;const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)event.target.close();});
+      q('[data-chart]').addEventListener('pointermove',event=>{if(!chartGeometry)return;const g=chartGeometry,rect=q('[data-chart-svg]').getBoundingClientRect(),position=(event.clientX-rect.left)*g.width/rect.width,index=Math.max(0,Math.min(days.length-1,Math.round((position-g.left)/(g.width-g.left-g.right)*(days.length-1)))),x=g.x(index),y=g.y(g.values[index]);q('[data-chart-highlight]').removeAttribute('hidden');q('[data-chart-crosshair]').setAttribute('x1',x);q('[data-chart-crosshair]').setAttribute('x2',x);q('[data-chart-point]').setAttribute('cx',x);q('[data-chart-point]').setAttribute('cy',y);q('[data-chart-value]').textContent=label(days[index].date)+' · '+numberFormat.format(g.values[index]);});
+      q('[data-chart]').addEventListener('pointerleave',()=>{q('[data-chart-highlight]')?.setAttribute('hidden','');});
+      if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>drawCollectedChart()).observe(q('[data-chart]'));
+      q('[data-picker-days]').addEventListener('click',event=>{const button=event.target.closest('[data-pick-date]');if(!button)return;selectedDate=button.dataset.pickDate;closePicker(true);const top=jumpToDate(selectedDate);if(top!==null)save(top);q('[data-live]').textContent='Showing '+label(selectedDate)+'.';});
+      function changeMonth(direction){const months=availableMonths(days),index=months.indexOf(pickerMonth),next=months[index+direction];if(next){pickerMonth=next;renderPicker();}}
+      q('[data-previous-month]').addEventListener('click',()=>changeMonth(-1));q('[data-next-month]').addEventListener('click',()=>changeMonth(1));
+      document.addEventListener('pointerdown',event=>{if(!q('[data-picker]').hidden&&!q('.td-header-meta').contains(event.target))closePicker();});
+      root.addEventListener('keydown',event=>{if(q('[data-picker]').hidden)return;if(event.key==='Escape'){event.preventDefault();closePicker(true);return;}const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7},button=event.target.closest('[data-pick-date]');if(!button||!offsets[event.key])return;event.preventDefault();const date=new Date(button.dataset.pickDate+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+offsets[event.key]);const target=date.toISOString().slice(0,10);if(days.some(day=>day.date===target)){pickerMonth=target.slice(0,7);renderPicker();root.querySelector('[data-pick-date="'+target+'"]')?.focus();}});
+      restore(window.openai?.widgetState);
+      let lastToday=todayDate();
+      function updateForCurrentDay(){const today=todayDate();if(today!==lastToday||extendDates(today)){lastToday=today;render();}}
+      setInterval(updateForCurrentDay,60000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateForCurrentDay();});
+      window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals&&'widgetState' in event.detail.globals)restore(event.detail.globals.widgetState);});
+      if(globalThis.Tweak){const tweak=new Tweak({container:root,onChange:()=>{render();save();}});tweak.addSelect(preferences,'spacing',{label:'Spacing',options:['Comfortable','Compact']});}
+    })();
+  </script>
+</section>
+</div>

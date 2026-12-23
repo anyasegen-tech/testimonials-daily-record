@@ -1,0 +1,1 @@
+CREATE TABLE records (date TEXT PRIMARY KEY, civilian TEXT NOT NULL DEFAULT '[0,0,0]', army TEXT NOT NULL DEFAULT '[0,0,0]', locations TEXT NOT NULL DEFAULT '[]', revision INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL);
